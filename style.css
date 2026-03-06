@@ -1,0 +1,165 @@
+    /* body beallitasa */
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #111827; /* sötétszürke */
+        color: #f3f4f6; /* világosszürke */
+        overflow: hidden; /* Görgetés megakadályozása */
+    }
+
+    /* 3d vaszon kontenerenek stilusa*/
+    #canvas-container {
+        width: 100%;
+        height: 100%;
+        cursor: move; /* kurzorral mozogsz okosba */
+    }
+    canvas {
+        display: block;
+    }
+    
+    /* allapotok szine meg tulajdonsagai */
+    .state-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0.75rem;
+        background-color: #597fc0; 
+        border-radius: 0.375rem; 
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.15s ease-in-out;
+    }
+
+    /* ra hoverelsz */
+    .state-item:hover {
+        background-color: #96b2da; 
+    }
+
+    /* ha aktiv az allapot */
+    .state-item.active {
+        background-color: #540dc5; 
+        border-color: #340752;
+        font-weight: 600;
+    }
+
+    /* kis szinek borderje */
+    .state-color-swatch {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 50%;
+        border: 2px solid #000000; 
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+    }
+
+    /* allapot neve */
+    .state-name {
+        flex-grow: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* torles gombocska */
+    .state-delete-btn {
+        background-color: #aa1717; 
+        color: white;
+        border: none;
+        border-radius: 0.25rem;
+        padding: 0.25rem 0.5rem;
+        font-weight: bold;
+        font-size: 0.875rem;
+        margin-left: 0.5rem;
+        transition: background-color 0.15s ease-in-out;
+    }
+
+    /* torles gombocska hover */
+    .state-delete-btn:hover {
+        background-color: #ef4444; 
+    }
+
+    /* aktivnal torles gomb mas szinu */
+    .state-item.active .state-delete-btn {
+        background-color: #ff0000; 
+    }
+
+    .state-item.active .state-delete-btn:hover {
+        background-color: #af2503; 
+    }
+
+    /* segedosztaly kodformalashoz */
+    code {
+        background-color: #1f2937;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+    }
+
+    /* input mezo */
+    .state-input {
+        background-color: #374151; /* gray-700 */
+        border: 1px solid #4b5563; /* gray-600 */
+        color: #f3f4f6;
+        border-radius: 4px;
+        padding: 4px 8px;
+        width: 100%;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    
+    /* tiltott fieldset stilus */
+    #main-controls-fieldset:disabled {
+        opacity: 0.2; /* halvanyit */
+        pointer-events: none; /* no clicking van ilyenkor :D */
+        transition: opacity 0.3s ease-in-out;
+    }
+    
+    #main-controls-fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+        transition: opacity 0.5s ease-in-out; /* ez jol nez ki*/
+    }
+
+/* szerkesztes gomb */
+.state-edit-btn {
+    background-color: #3b82f6; 
+    color: white;
+    border: none;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    font-weight: bold;
+    font-size: 0.875rem;
+    margin-left: 0.5rem; 
+    transition: background-color 0.15s ease-in-out;
+    order: 0; /* elore raktam mar megorultem */
+}
+
+/* szerkesztes gomb hover */
+.state-edit-btn:hover {
+    background-color: #2563eb; 
+}
+
+/*rename input mezo, itt is mindent is be lehet allitani*/
+.state-rename-input {
+    flex-grow: 1; 
+    background-color: #f9fafb; 
+    color: #111827; 
+    border: 1px solid #3b82f6; 
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    margin-right: 0.5rem; 
+    min-width: 0; 
+    outline: none; 
+}
+
+/* meresi eredmeny megjelenites, kedvenc featureommel >D*/
+#measurement-result {
+    opacity: 0;
+    transition: opacity 1.5s ease-out;
+}
+
+#basis-toggle-bar {
+    height: auto; 
+}
